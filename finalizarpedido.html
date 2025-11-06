@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finalizar Pedido - InVk</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .container {
+      max-width: 700px;
+      margin: 100px auto;
+      padding: 30px;
+      background: rgba(0,0,0,0.8);
+      border-radius: 15px;
+      color: #fff;
+    }
+    h1 { text-align: center; color: #ff0000; margin-bottom: 20px; }
+    input { width: 100%; padding: 10px; margin-bottom: 15px; border-radius: 10px; border: none; }
+    .btn { background: #ff0000; color: #fff; padding: 12px; width: 100%; border: none; border-radius: 25px; cursor: pointer; font-weight: bold; margin-top: 10px; }
+    .btn:hover { background: #ff3333; }
+    .pagamento, .carrinho { display: none; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; padding: 10px; background: rgba(255,0,0,0.1); border-radius: 10px; }
+    .cart-item img { width: 60px; height: auto; border-radius: 10px; }
+    .cart-item-details { flex: 1; margin-left: 15px; }
+    .cart-item-controls { display: flex; align-items: center; gap: 10px; }
+    .cart-item-controls button { padding: 5px 10px; border: none; border-radius: 5px; cursor: pointer; background: #ff0000; color: #fff; font-weight: bold; }
+    .cart-item-controls button:hover { background: #ff3333; }
+    .opcao-pagamento { padding: 15px; margin-bottom: 10px; background: #222; border-radius: 10px; cursor: pointer; text-align: center; }
+    .opcao-pagamento:hover { background: #ff0000; }
+    .pedido-finalizado { display: none; text-align: center; margin-top: 20px; background: rgba(255,0,0,0.2); padding: 20px; border-radius: 15px; }
+    .rastreamento { font-weight: bold; color: #00ff66; margin-top: 10px; display: block; }
+    .desconto-btn { display: inline-block; margin-top: 15px; padding: 12px 25px; background: #00ff66; color: #000; border-radius: 25px; text-decoration: none; font-weight: bold; }
+    .desconto-btn:hover { background: #00cc55; }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <div class="container" id="login-container">
+    <h1>Finalizar Pedido</h1>
+    <input type="email" id="email" placeholder="Digite seu e-mail" required>
+    <input type="password" id="senha" placeholder="Digite sua senha" required>
+    <button class="btn" onclick="fazerLogin()">Continuar</button>
+  </div>
+
+  <!-- CARRINHO -->
+  <div class="container carrinho" id="cart-container">
+    <h1>Seu Carrinho</h1>
+    <div id="cart-items"></div>
+    <h3>Total: R$ <span id="cart-total">0.00</span></h3>
+    <button class="btn" onclick="finalizarCarrinho()">Finalizar Pedido</button>
+  </div>
+
+  <!-- PAGAMENTO -->
+  <div class="container pagamento" id="pagamento-container">
+    <h1>Escolha a Forma de Pagamento</h1>
+    <div class="opcao-pagamento" onclick="finalizarPedido('Cartão de Crédito')">💳 Cartão de Crédito</div>
+    <div class="opcao-pagamento" onclick="finalizarPedido('Pix')">⚡ Pix</div>
+    <div class="opcao-pagamento" onclick="finalizarPedido('Boleto Bancário')">📄 Boleto Bancário</div>
+
+    <div class="pedido-finalizado" id="pedido-finalizado">
+      <h2>✅ Pedido Realizado com Sucesso!</h2>
+      <p>Obrigado por comprar na <strong>InVk</strong>.</p>
+      <span class="rastreamento" id="codigo-rastreio"></span>
+      <a href="tenis.html" class="desconto-btn">🛍️ COMPRAR MAIS</a>
+    </div>
+  </div>
+
+  <script>
+    // LOGIN
+    function fazerLogin() {
+      const email = document.getElementById('email').value;
+      const senha = document.getElementById('senha').value;
+      if(!email || !senha) { alert('Preencha todos os campos'); return; }
+
+      document.getElementById('login-container').style.display = 'none';
+      document.getElementById('cart-container').style.display = 'block';
+      carregarCarrinho();
+    }
+
+    // CARRINHO
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    function carregarCarrinho() {
+      const container = document.getElementById('cart-items');
+      container.innerHTML = '';
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        total += item.price * (item.quantity || 1);
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+        div.innerHTML = `
+          <img src="${item.image}" alt="${item.name}">
+          <div class="cart-item-details">
+            <strong>${item.name}</strong><br>
+            R$ ${item.price.toFixed(2)}
+          </div>
+          <div class="cart-item-controls">
+            <button onclick="alterarQuantidade(${index}, -1)">-</button>
+            <span>${item.quantity || 1}</span>
+            <button onclick="alterarQuantidade(${index}, 1)">+</button>
+            <button onclick="removerItem(${index})">❌</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+
+      document.getElementById('cart-total').innerText = total.toFixed(2);
+    }
+
+    function alterarQuantidade(index, delta) {
+      if(!cart[index].quantity) cart[index].quantity = 1;
+      cart[index].quantity += delta;
+      if(cart[index].quantity < 1) cart[index].quantity = 1;
+      localStorage.setItem('cart', JSON.stringify(cart));
+      carregarCarrinho();
+    }
+
+    function removerItem(index) {
+      cart.splice(index,1);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      carregarCarrinho();
+    }
+
+    function finalizarCarrinho() {
+      document.getElementById('cart-container').style.display = 'none';
+      document.getElementById('pagamento-container').style.display = 'block';
+    }
+
+    // PAGAMENTO
+    function finalizarPedido(metodo) {
+      const rastreio = gerarCodigoRastreio();
+      document.getElementById('pedido-finalizado').style.display = 'block';
+      document.getElementById('codigo-rastreio').innerText = 'Código de Rastreamento: ' + rastreio;
+      localStorage.removeItem('cart');
+      alert(`Pagamento via ${metodo} confirmado! Pedido realizado.`);
+    }
+
+    function gerarCodigoRastreio() {
+      const letras = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      const numeros = '0123456789';
+      let codigo = '';
+      for(let i=0;i<2;i++) codigo += letras.charAt(Math.floor(Math.random()*letras.length));
+      for(let i=0;i<9;i++) codigo += numeros.charAt(Math.floor(Math.random()*numeros.length));
+      codigo += 'BR';
+      return codigo;
+    }
+  </script>
+
+</body>
+</html>

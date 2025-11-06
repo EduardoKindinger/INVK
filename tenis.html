@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InVk - Tênis | Produtos em Destaque</title>
+  
+  <link rel="stylesheet" href="style.css"> 
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header>
+    <nav class="navbar" aria-label="Navegação Principal">
+      <div class="logo">
+        <a href="index.html" aria-label="Página Inicial InVk">
+          <img src="./Group 1.svg" alt="Logo InVk Sneakers">
+        </a>
+      </div>
+
+      <div class="nav-center">
+        <a href="./index.html" class="nav-link">HOME</a>
+      </div>
+
+      <div class="nav-right">
+        <div class="search-bar" role="search">
+          <label for="search-input" class="sr-only">Buscar tênis</label>
+          <input type="text" id="search-input" placeholder="Buscar tênis...">
+          <button type="button" aria-label="Buscar" id="search-button">🔍</button> 
+        </div>
+        <div class="cart-icon" title="Carrinho de Compras" role="button" aria-label="Carrinho de Compras" onclick="goToCart()">
+            🛒 <span id="cart-count">0</span>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="content-wrapper">
+    <h2 id="results-title" class="section-title">Tênis em Destaque</h2> 
+    
+    <section class="products-section">
+      <div class="products-grid">
+        
+        <div class="product-card">
+          <img src="https://imgnike-a.akamaihd.net/360x360/011137IDA6.jpg" alt="Nike Air Force 1 '07">
+          <h3>Nike Air Force 1 '07</h3>
+          <p>R$ 419,99</p>
+          <button class="buy-btn" onclick="addToCart('Nike Air Force 1 \'07', 419.99)">Comprar</button>
+        </div>
+
+        <div class="product-card">
+          <img src="https://assets.adidas.com/images/h_2000,f_auto,q_auto,fl_lossy,c_fill,g_auto/dc7423b9f1e64fde8c47f87521616ae1_9366/Tenis_Ultraboost_5_Preto_JH9634_04_standard.jpg" alt="Adidas Ultraboost">
+          <h3>Adidas Ultraboost</h3>
+          <p>R$ 559,99</p>
+          <button class="buy-btn" onclick="addToCart('Adidas Ultraboost', 559.99)">Comprar</button>
+        </div>
+
+        <div class="product-card">
+          <img src="https://imgnike-a.akamaihd.net/360x360/017075IDA5.jpg" alt="Nike Dunk Low Retro">
+          <h3>Nike Dunk Low Retro</h3>
+          <p>R$ 349,99</p>
+          <button class="buy-btn" onclick="addToCart('Nike Dunk Low Retro', 349.99)">Comprar</button>
+        </div>
+
+        <div class="product-card">
+          <img src="https://imgnike-a.akamaihd.net/360x360/0986097WA6.jpg" alt="Nike Air Max Plus OG">
+          <h3>Nike Air Max Plus TN</h3>
+          <p>R$ 1.300,99</p>
+          <button class="buy-btn" onclick="addToCart('Nike Air Max Plus OG', 1300.99)">Comprar</button>
+        </div>
+
+        <div class="product-card">
+          <img src="https://secure-static.vans.com.br/medias/sys_master/vans/vans/h86/he4/h00/h00/12863663964190/Midres-Vans-V1003800590002-02.jpg?w=1920&q=100" alt="Vans lowland tri-tone green grey">
+          <h3>Vans lowland tri-tone green grey</h3>
+          <p>R$ 389,99</p>
+          <button class="buy-btn" onclick="addToCart('Vans lowland tri-tone green grey', 389.99)">Comprar</button>
+        </div>
+
+        <div class="product-card">
+          <img src="https://newbrasil.vtexassets.com/arquivos/ids/190504/BB550_BB550EGR.jpg?v=638901010069500000" alt="New Balance 550">
+          <h3>New Balance 550</h3>
+          <p>R$ 849,99</p>
+          <button class="buy-btn" onclick="addToCart('New Balance 550', 849.99)">Comprar</button>
+        </div>
+
+        <div class="product-card">
+          <img src="https://i.ebayimg.com/images/g/n7AAAOSwykpknX-L/s-l400.jpg" alt="Asics Gel-Kayano 14">
+          <h3>Asics Gel-Kayano 14</h3>
+          <p>R$ 489,99</p>
+          <button class="buy-btn" onclick="addToCart('Asics Gel-Kayano 14', 489.99)">Comprar</button>
+        </div>
+
+        <div class="product-card">
+          <img src="https://imgnike-a.akamaihd.net/360x360/016840IDA4.jpg" alt="Nike Air Jordan 4 cat black">
+          <h3>Nike Air Jordan 4 cat black</h3>
+          <p>R$ 999,99</p>
+          <button class="buy-btn" onclick="addToCart('Nike Air Jordan 4 cat black', 999.99)">Comprar</button>
+        </div>
+
+        <div class="product-card">
+          <img src="https://assets.adidas.com/images/h_2000,f_auto,q_auto,fl_lossy,c_fill,g_auto/28dd2b60d47f4669af2c456632226ea2_9366/Tenis_Adi2000_Preto_IF8825_04_standard.jpg" alt="Adidas adi2000">
+          <h3>Adidas adi2000</h3>
+          <p>R$ 479,99</p>
+          <button class="buy-btn" onclick="addToCart('Adidas adi2000', 479.99)">Comprar</button>
+        </div>
+
+        <div class="product-card">
+          <img src="https://acdn-us.mitiendanube.com/stores/002/056/627/products/nike-air-max-97-triple-white-921826-101-to-buy-51-49be087346e02ea01e16485701384359-640-0.jpg" alt="Nike Air Max 97">
+          <h3>Nike Air Max 97</h3>
+          <p>R$ 634,99</p>
+          <button class="buy-btn" onclick="addToCart('Nike Air Max 97', 634.99)">Comprar</button>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <h3>Sobre a InVk</h3>
+      <p>
+        A <strong>InVk</strong> nasceu para revolucionar o mundo dos sneakers.  
+        Criamos uma loja online prática, moderna e cheia de estilo — feita para quem vive o universo dos tênis.
+      </p>
+      
+      <div class="developer-instagrams">
+        <h4>Desenvolvido por:</h4>
+        <ul aria-label="Instagram dos Desenvolvedores">
+          <li><a href="https://www.instagram.com/edu.kindinger27/" target="_blank" rel="noopener noreferrer">@edu.kindinger27</a></li>
+          <li><a href="https://www.instagram.com/dgtrem_03/" target="_blank" rel="noopener noreferrer">@dgtrem_03</a></li>
+          <li><a href="https://www.instagram.com/henrique_kosinski/" target="_blank" rel="noopener noreferrer">@henrique_kosinski</a></li>
+        </ul>
+      </div>
+
+      <p class="footer-copy">© 2025 InVk Sneakers. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <div id="snackbar" class="snackbar">
+    <div class="snackbar-text">
+      <span>&#10003;</span> <span id="snackbar-message">Produto adicionado!</span>
+    </div>
+  </div>
+
+  <script src="script.js"></script> 
+
+</body>
+</html>
